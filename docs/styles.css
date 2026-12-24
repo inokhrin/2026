@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light;
+  --ink: #000;
+  --secondary: #4a4a4a;
+  --rule: #c5c5c5;
+  --paper: #fff;
+  --nytimes: #000;
+  --cnn: #ad2525;
+  --foxnews: #174d9c;
+  scroll-padding-block-start: 7rem;
+  font-family: ui-monospace, 'Cascadia Mono', 'Liberation Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+header, .outlet-filter, .month-nav, main {
+  padding-inline: clamp(.75rem, 2vw, 2rem);
+}
+
+header {
+  padding-block: 1.5rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+header p {
+  margin: .5rem 0 0;
+  color: var(--secondary);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+a { color: inherit; }
+
+[data-outlet="nytimes"] { --outlet-ink: var(--nytimes); }
+[data-outlet="cnn"] { --outlet-ink: var(--cnn); }
+[data-outlet="foxnews"] { --outlet-ink: var(--foxnews); }
+
+.outlet-filter, .no-outlets { display: none; }
+
+.headline-controls {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.outlet-filter {
+  gap: 1rem;
+  margin: 0;
+  padding-block: .375rem;
+  border: 0;
+  min-inline-size: 0;
+  overflow-x: auto;
+  font-size: .875rem;
+}
+
+.outlet-filter label {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .35rem;
+  padding-block: .3rem;
+  white-space: nowrap;
+  color: var(--outlet-ink);
+  cursor: pointer;
+}
+
+.outlet-filter input {
+  margin: 0;
+  accent-color: var(--outlet-ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@supports selector(body:has(input)) {
+  .outlet-filter { display: flex; }
+
+  body:has(#show-nytimes:not(:checked)) .headlines [data-outlet="nytimes"],
+  body:has(#show-cnn:not(:checked)) .headlines [data-outlet="cnn"],
+  body:has(#show-foxnews:not(:checked)) .headlines [data-outlet="foxnews"],
+  .filter-month { display: none; }
+
+  body:has(#show-nytimes:checked) .filter-month[data-outlets~="nytimes"],
+  body:has(#show-cnn:checked) .filter-month[data-outlets~="cnn"],
+  body:has(#show-foxnews:checked) .filter-month[data-outlets~="foxnews"] { display: block; }
+
+  body:has(.outlet-filter):not(:has(.outlet-filter :checked)) :is(.month-nav, .empty-grid) { display: none; }
+  body:has(.outlet-filter):not(:has(.outlet-filter :checked)) .no-outlets { display: block; }
+}
+
+.month-nav {
+  overflow-x: auto;
+  padding-block: .375rem;
+}
+
+.month-nav ul {
+  display: flex;
+  gap: 1rem;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.month-nav a {
+  display: inline-block;
+  padding-block: .3rem;
+  text-underline-offset: .2em;
+}
+
+.coverage {
+  margin-block-start: .75rem;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.coverage summary { cursor: pointer; }
+
+.outlet-coverage { margin: .5rem 0 0 1rem; }
+
+.coverage table {
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.coverage th, .coverage td {
+  padding: .3rem .6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+main { padding-block-end: 2rem; }
+
+section { margin-block-start: 1.25rem; }
+
+h2 {
+  margin: 0 0 .5rem;
+  font-size: .9375rem;
+}
+
+.headlines {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr));
+  grid-auto-rows: minmax(7rem, auto);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headlines li {
+  min-width: 0;
+  box-shadow: 0 0 0 1px var(--rule);
+  margin: 1px 0 0 1px;
+}
+
+.headlines a {
+  display: block;
+  height: 100%;
+  padding: .7rem;
+  color: var(--outlet-ink, var(--ink));
+  background: var(--paper);
+  font-size: .875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.headlines a:hover, .headlines a:focus-visible {
+  background: #f2f2f2;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
